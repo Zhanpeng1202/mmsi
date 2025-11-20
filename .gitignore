@@ -1,0 +1,4 @@
+*.npz
+*.ply
+*.json
+*.log
