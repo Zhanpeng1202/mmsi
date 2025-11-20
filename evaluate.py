@@ -78,6 +78,14 @@ def get_prompt(question: str, question_type: str, camera_motion_info: str = None
     base_prompt = """
         You are asked to solve a spatial reasoning question.
         Try to utilize the information in the question and then give your best guess for the final answer.
+
+        Here are some useful tips to solve some questions:
+        if you can not get confident enough reasoning from the image, try your best to utilize the camera motion information to help you make a better guess.
+        If the image 1 is in the north, from image 1 to image 2, moving forward, the image 2 is south, if moving backward, the image 2 is north. if moving left, the image 2 is east, if moving right, the image 2 is west.
+
+        if you see Figure 1 shows something and we wan to decide Which side of the stuff is shown in Figure 2, we need to fully utilize the camera motion information and notice the trick
+        if the camera is from figure 1 to figure 2 majorly left, then the answer should be right (from the perspective in the Figure 2)
+        if the camera is from figure 1 to figure 2 majorly forward, then the answer should be back(from the perspective in the Figure 2)
     """
 
     if camera_motion_info:
