@@ -20,7 +20,7 @@ def describe_camera_motion(extr1: np.ndarray, extr2: np.ndarray) -> str:
     Describe camera motion between two views using world-space camera centers.
 
     Args:
-        extr1, extr2: 4x4 or 3x4 extrinsic matrices [R|t] or [[R|t], [0,0,0,1]]
+        extr1, extr2: 4x4 or 3x4 camera-to-world matrices [R|t] (OpenCV convention)
 
     Returns:
         Direction string describing the two most significant motion axes
@@ -33,15 +33,17 @@ def describe_camera_motion(extr1: np.ndarray, extr2: np.ndarray) -> str:
         R1, t1 = extr1[:, 0:3], extr1[:, 3]
         R2, t2 = extr2[:, 0:3], extr2[:, 3]
 
-    # Recover camera centres in world coords (C = -R^T * t)
-    C1_world = -R1.T @ t1
-    C2_world = -R2.T @ t2
+    # Recover camera centres in world coords
+    # For camera-to-world matrices [R|t], the camera center is simply t
+    C1_world = t1
+    C2_world = t2
 
     # World-space displacement between the two views
     d_world = C2_world - C1_world  # vector from cam 1 → cam 2
 
     # Express displacement in the first-camera's local frame
-    d_cam1 = R1 @ d_world
+    # R1 is camera-to-world rotation, so R1.T transforms world to camera
+    d_cam1 = R1.T @ d_world
 
     # Extract all three components
     dx = d_cam1[0]  # +x = right, -x = left
